@@ -1,0 +1,7 @@
+GistAtlas
+Copyright 2026 GistAtlas Contributors
+
+This product is derived from the CodeAtlas 4.1.0 engineering baseline.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Third-party component licenses and scopes are listed in THIRD_PARTY_NOTICES.md
+and release/sbom.cdx.json (generated at release packaging time).
