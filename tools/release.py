@@ -116,7 +116,7 @@ def identity(root,files,v):
     need(sbom["bomFormat"]=="CycloneDX" and app["type"]=="application" and app["name"]=="gistatlas" and app["version"]==v and app["purl"]==ref and app["bom-ref"]==ref,"SBOM identity")
     need([x["content"] for x in app["hashes"] if x["alg"]=="SHA-256"]==[sha(wheel_bytes)],"SBOM wheel hash")
     def read_deps(profile):
-        lines=files["release/requirements-linux-x86_64-"+profile+".lock"].decode().replace(chr(92)+chr(10),"")
+        lines=files["release/requirements-linux-x86_64-"+profile+".lock"].decode().replace(chr(13)+chr(10),chr(10)).replace(chr(92)+chr(10),"")
         return {name:(ver,digest) for name,ver,digest in re.findall(r"^([\w.-]+)==(\S+)\s+--hash=sha256:([a-f0-9]{64})$",lines,re.M)}
     need(files["release/requirements.lock"]==files["release/requirements-linux-x86_64-py311.lock"],"core lock drift")
     for key,profile,count in (("core_dependencies","py311",8),("full_dependencies","py312",13)):

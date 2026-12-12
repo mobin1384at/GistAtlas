@@ -1,0 +1,4 @@
+# Keep every checkout byte-identical across platforms: the release
+# preflight hashes file contents, so Windows CRLF conversion must not
+# rewrite text files on checkout.
+* text=auto eol=lf
