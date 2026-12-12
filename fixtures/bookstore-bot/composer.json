@@ -1,0 +1,11 @@
+{
+  "name": "codeatlas/fixture-bookstore-bot",
+  "require": {
+    "php": ">=8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  }
+}

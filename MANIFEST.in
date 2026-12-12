@@ -1,0 +1,7 @@
+include LICENSE NOTICE *.md
+recursive-include fixtures *
+recursive-include skills *.md
+recursive-include adapters *.md
+recursive-include release *.lock *.md
+recursive-include tools *.py
+global-exclude *.pyc

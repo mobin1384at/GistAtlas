@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.gistatlas/
+.codeatlas/
+build/
+dist/
+.coverage
+release/dependency-lock.json
+release/sbom.cdx.json
+release/manifest.json
+release/SHA256SUMS
+/SHA256SUMS
