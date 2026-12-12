@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -97,15 +98,21 @@ def _emit_bounded_cli(
 
 
 def _check_chromium() -> dict[str, Any]:
-    for cand in ("chromium", "chromium-browser", "google-chrome"):
-        path = shutil.which(cand)
-        if path:
-            try:
-                proc = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=5, check=False)
-                if proc.returncode == 0 and proc.stdout.strip():
-                    return {"available": True, "path": path, "version": proc.stdout.strip()}
-            except OSError:
-                continue
+    # Match the browser override used by the installed browser acceptance tests.
+    candidates = [os.environ.get("CHROMIUM_PATH")]
+    candidates.extend(shutil.which(cand) for cand in ("chromium", "chromium-browser", "google-chrome"))
+    seen: set[str] = set()
+    for path in candidates:
+        if not path or path in seen:
+            continue
+        seen.add(path)
+        try:
+            proc = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=5, check=False)
+            if proc.returncode == 0 and proc.stdout.strip():
+                return {"available": True, "path": path, "version": proc.stdout.strip()}
+        except (OSError, subprocess.TimeoutExpired):
+            # An optional browser probe must not abort the entire doctor report.
+            continue
     return {"available": False, "path": None, "version": None}
 
 
